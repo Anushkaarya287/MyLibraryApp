@@ -1,69 +1,118 @@
-# LiBookTrac: A Library Management System
+# 📚 MyLibraryApp - Library Management System
 
 ![Python Version](https://img.shields.io/badge/python-3.12-blue)
-![CI](https://github.com/jibbs1703/LiBookTrac/actions/workflows/CI.yaml/badge.svg)
-![FastAPI](https://img.shields.io/badge/FastAPI-v0.116-blue?logo=fastapi&style=flat)
-[![Pydantic v2](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/pydantic/pydantic/main/docs/badge/v2.json)](https://pydantic.dev)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-v16-blue?logo=postgresql&style=flat)
-![Docker](https://img.shields.io/badge/Docker-v41-blue?logo=docker&style=flat)
-![Nginx](https://img.shields.io/badge/Nginx-v1.28-green?logo=nginx&style=flat)
-![pre-commit](https://img.shields.io/badge/precommit-enabled-yellow)
-![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)
-![license](https://img.shields.io/github/license/peaceiris/actions-gh-pages.svg)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.104.1-blue?logo=fastapi)
+![Pydantic](https://img.shields.io/badge/Pydantic-v2-blue)
+![License](https://img.shields.io/github/license/Anushkaarya287/MyLibraryApp)
+![Status](https://img.shields.io/badge/status-production-green)
 
-## Overview
+## 📌 Overview
 
-LiBookTrac is an efficient library management system developed to streamline the management and tracking of
-library resources. Leveraging the capabilities of **Pydantic** and **FastAPI**, this project offers a robust
-and high-performance solution for both library administrators and users.
+**MyLibraryApp** is a production-ready REST API for library management built with **FastAPI** and **Python**. It provides a complete solution for managing books, members, and borrowing transactions with automated fine calculation and real-time availability tracking.
 
-## Features
+🔗 **Live API Documentation**: [Swagger UI](https://github.com/Anushkaarya287/MyLibraryApp) (Run locally to access)
 
-- **User Management:** Add, update, and manage library users effortlessly.
-- **Book Management:** Comprehensive features for adding, updating, and removing books from the collection.
-- **Loan Management:** Efficiently track and manage book borrowings and returns.
-- **Search Functionality:** Powerful search capabilities to quickly locate books and users.
-- **API Documentation:** Automatically generated and interactive API documentation using FastAPI.
+---
 
-## Technologies Used
+## ✨ Features
 
-- **FastAPI:** A modern web framework for building APIs with Python based on standard Python type hints.
-- **Pydantic:** Data validation and settings management using Python type annotations.
-- **PostgreSQL:**  A relational database management system for storing library data.
+### 📚 Book Management
+- Add, update, and delete books
+- Search by title, author, or ISBN
+- Track availability status (Available/Borrowed/Lost)
+- Auto-generate unique book IDs
 
-## Getting Started
+### 👥 Member Management  
+- Register new library members
+- View member details and borrowing history
+- Enforce borrowing limits (max 5 books per member)
+- Auto-generate member IDs
 
-- **Clone the repository:**
+### 📖 Loan Management
+- Borrow books with 14-day due date
+- Return books with automatic fine calculation ($1/day late)
+- Real-time book availability updates
+- Track borrowing history
+
+### 📊 Reports & Analytics
+- List all currently borrowed books
+- View overdue books with estimated fines
+- Library statistics dashboard
+- Available books inventory
+
+### 🚀 API Features
+- Auto-generated Swagger UI documentation
+- Interactive API testing interface
+- RESTful endpoint design
+- Proper HTTP status codes
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology | Version | Purpose |
+|------------|---------|---------|
+| **FastAPI** | 0.104.1 | Web framework |
+| **Python** | 3.12 | Programming language |
+| **Pydantic** | 2.5.0 | Data validation |
+| **Uvicorn** | 0.24.0 | ASGI server |
+| **SQLite** | - | Database (in-memory) |
+| **Git** | - | Version control |
+
+---
+
+## 📋 API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET` | `/` | Root endpoint with API info |
+| `GET` | `/health` | Health check |
+| `GET` | `/stats` | Library statistics |
+| **Books** |||
+| `GET` | `/books` | List all books |
+| `GET` | `/books/available` | List available books |
+| `GET` | `/books/{id}` | Get specific book |
+| `POST` | `/books` | Add new book |
+| `PUT` | `/books/{id}` | Update book |
+| `DELETE` | `/books/{id}` | Delete book |
+| **Members** |||
+| `GET` | `/members` | List all members |
+| `GET` | `/members/{id}` | Get specific member |
+| `POST` | `/members` | Register new member |
+| `DELETE` | `/members/{id}` | Delete member |
+| **Loans** |||
+| `POST` | `/borrow/{book_id}/{member_id}` | Borrow a book |
+| `POST` | `/return/{borrow_id}` | Return a book |
+| **Reports** |||
+| `GET` | `/reports/borrowed-books` | Active loans report |
+| `GET` | `/reports/overdue-books` | Overdue books report |
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
+- Python 3.7 or higher
+- pip (Python package manager)
+
+### Installation
+
 ```bash
-git clone https://github.com/your-username/LiBookTrac.git
-cd LiBookTrac
-```
+# 1. Clone the repository
+git clone https://github.com/Anushkaarya287/MyLibraryApp.git
+cd MyLibraryApp
 
-- **Create and Activate Virtual Environment:**
-```bash
-python -m venv libooktrac
-libooktrac\Scripts\activate
+# 2. Create virtual environment
+python -m venv venv
 
-```
+# 3. Activate virtual environment
+# On Windows:
+venv\Scripts\activate
+# On Mac/Linux:
+source venv/bin/activate
 
-- **Install Project Requirements:**
-```bash
+# 4. Install dependencies
 pip install -r requirements.txt
-```
 
-- **Run Library Management Application Locally:**
-```bash
-uvicorn app.main:app --host 127.0.0.1 --port 8008
-```
-
-- **Run Library Management Application in Container:**
-```bash
-docker build -f backend.Dockerfile -t libooktrac:latest .
-docker rm -f libooktrac-env || true # Remove existing container if it exists
-docker run -it --name libooktrac-env -v .:/workspace -p 8000:8000 libooktrac:latest
-docker exec -it libooktrac-env sh
-```
-
-- TODO
-
-- use isbn check to input book details (external API exists)
+# 5. Run the application
+uvicorn app.main:app --reload --port 8000
