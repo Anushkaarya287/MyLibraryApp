@@ -1,0 +1,26 @@
+name: LibookTrac CI-CD
+
+on:
+  push:
+    branches:
+      - "main"
+      - "feature/**"
+  pull_request:
+    branches:
+      - "main"
+
+jobs:
+  tests:
+    name: Run Test
+    uses: ./.github/workflows/test-lint.yaml
+    secrets: inherit
+
+  docker:
+    name: Build and Push Docker Image
+    uses: ./.github/workflows/push-image.yaml
+    permissions:
+      contents: read
+      packages: write
+    secrets: inherit
+    needs: tests
+    if: github.ref == 'refs/heads/main'
