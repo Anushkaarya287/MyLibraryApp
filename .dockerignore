@@ -1,0 +1,5 @@
+__pycache__/
+.gitignore
+.pytest_cache/
+.ruff_cache/
+pytest.ini
